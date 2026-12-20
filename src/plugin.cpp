@@ -1,3 +1,5 @@
+#include <stdio.h>
+
 #include <SDK/Core/Logger.h>
 #include "Debug/SpawnerDebug.h"
 
@@ -5,9 +7,25 @@ static volatile LONG g_running = 1;
 
 DWORD WINAPI PluginThread(LPVOID)
 {
-    static Logger logger("Plugin Thread");
+    OutputDebugStringA("[EternalFireFix] PluginThread iniciada\n");
 
-    logger.Log("Plugin Inicializado");
+    const int result = Logger::Init("Eternal Fire Fix");
+
+    char message[1024]{};
+    snprintf(
+        message,
+        sizeof(message),
+        "[EternalFireFix] Logger::Init retornou: %d\n",
+        result);
+    OutputDebugStringA(message);
+
+    if (result != 0)
+    {
+        return 1;
+    }
+
+    Logger logger("Plugin Thread");
+    logger.Log("Plugin iniciado!");
 
     bool f9WasDown = false;
 
@@ -18,7 +36,9 @@ DWORD WINAPI PluginThread(LPVOID)
 
         if (f9IsDown && !f9WasDown)
         {
-            logger.Log("F9 pressionado. Ticks: %lu", GetTickCount());
+            OutputDebugStringA("[EternalFireFix] F9 detectado\n");
+
+            logger.Log("F9 pressionado! Tick: %lu", GetTickCount());
 
             SpawnerDebug::Dump();
 
@@ -29,6 +49,7 @@ DWORD WINAPI PluginThread(LPVOID)
         Sleep(20);
     }
 
+    Logger::Flush();
     return 0;
 }
 
@@ -41,24 +62,21 @@ BOOL APIENTRY DllMain(
     {
         DisableThreadLibraryCalls(module);
 
-        if (Logger::Init("Eternal Fire Fix") != 0)
-            return FALSE;
-
         HANDLE thread = CreateThread(
             nullptr,
             0,
             PluginThread,
             nullptr,
             0,
-            nullptr
-        );
+            nullptr);
 
-        if (thread)
-            CloseHandle(thread);
-        else
+        if (!thread)
             return FALSE;
+
+        CloseHandle(thread);
     }
-    else if (reason == DLL_PROCESS_DETACH)
+
+    if (reason == DLL_PROCESS_DETACH)
     {
         InterlockedExchange(&g_running, 0);
     }
