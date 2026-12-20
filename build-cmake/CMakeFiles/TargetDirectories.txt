@@ -1,0 +1,6 @@
+/home/gabrielob/Projetos/Control/EternalFireFix/build-cmake/CMakeFiles/EternalFireFix.dir
+/home/gabrielob/Projetos/Control/EternalFireFix/build-cmake/CMakeFiles/edit_cache.dir
+/home/gabrielob/Projetos/Control/EternalFireFix/build-cmake/CMakeFiles/rebuild_cache.dir
+/home/gabrielob/Projetos/Control/EternalFireFix/build-cmake/ControlPluginSDK/CMakeFiles/ControlPluginSDK.dir
+/home/gabrielob/Projetos/Control/EternalFireFix/build-cmake/ControlPluginSDK/CMakeFiles/edit_cache.dir
+/home/gabrielob/Projetos/Control/EternalFireFix/build-cmake/ControlPluginSDK/CMakeFiles/rebuild_cache.dir

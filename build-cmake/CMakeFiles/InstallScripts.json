@@ -1,0 +1,8 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/gabrielob/Projetos/Control/EternalFireFix/build-cmake/cmake_install.cmake",
+		"/home/gabrielob/Projetos/Control/EternalFireFix/build-cmake/ControlPluginSDK/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

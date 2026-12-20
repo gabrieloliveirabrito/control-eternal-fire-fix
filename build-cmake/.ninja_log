@@ -1,0 +1,15 @@
+# ninja log v7
+0	6	1797742655627904825	/home/gabrielob/Projetos/Control/EternalFireFix/build-cmake/CMakeFiles/cmake.verify_globs	4a12758b4d440822
+7	288	1797742655634552554	ControlPluginSDK/CMakeFiles/ControlPluginSDK.dir/src/SDK/Helper/ModuleHelper.cpp.obj	2e12f1b0bda2f71f
+7	369	1797742655634729783	ControlPluginSDK/CMakeFiles/ControlPluginSDK.dir/external/minhook/src/buffer.c.obj	c725578a5bc0b837
+7	389	1797742655634842162	ControlPluginSDK/CMakeFiles/ControlPluginSDK.dir/external/minhook/src/trampoline.c.obj	3f240c2063980cda
+7	542	1797742655634624392	ControlPluginSDK/CMakeFiles/ControlPluginSDK.dir/src/SDK/Hook/Hook.cpp.obj	e9b8831b0038aeb0
+7	637	1797742655633377449	ControlPluginSDK/CMakeFiles/ControlPluginSDK.dir/src/SDK/Core/Logger.cpp.obj	872ce59429284cb6
+7	639	1797742655634173580	ControlPluginSDK/CMakeFiles/ControlPluginSDK.dir/src/SDK/Dumper/MemoryDumper.cpp.obj	89bbc0cbc1455a6a
+7	674	1797742655634909567	ControlPluginSDK/CMakeFiles/ControlPluginSDK.dir/external/minhook/src/hde/hde64.c.obj	6d5a17d327937562
+8	688	1797742655635000870	CMakeFiles/EternalFireFix.dir/src/Debug/SpawnerDebug.cpp.obj	84ae18de47d1d4ab
+7	697	1797742655634782121	ControlPluginSDK/CMakeFiles/ControlPluginSDK.dir/external/minhook/src/hook.c.obj	d16c3f359cb27277
+697	762	1797742656323385566	ControlPluginSDK/libControlPluginSDK.a	81974744d102f9b5
+8	768	1797742655635096233	CMakeFiles/EternalFireFix.dir/src/plugin.cpp.obj	6468ea4c627a086a
+768	800	1797742656425386766	EternalFireFix.dll	1d4e367c11868cf9
+768	800	1797742656425386766	libEternalFireFix.dll.a	1d4e367c11868cf9
