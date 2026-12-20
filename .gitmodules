@@ -1,0 +1,3 @@
+[submodule "external/ControlPluginSDK"]
+	path = external/ControlPluginSDK
+	url = https://github.com/gabrieloliveirabrito/control-plugin-sdk
