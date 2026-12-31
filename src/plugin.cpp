@@ -1,85 +1,84 @@
-#include <stdio.h>
+#include <windows.h>
+#include <cstdio>
 
 #include <SDK/Core/Logger.h>
+#include <SDK/Core/PluginRuntime.h>
+#include <SDK/Graphics/NativeTextOverlay.h>
+#include <SDK/Graphics/TextOverlay.h>
+#include <SDK/Game/Player/PlayerAvatar.h>
+#include <SDK/Input/Input.h>
+
 #include "Debug/SpawnerDebug.h"
 
-static volatile LONG g_running = 1;
-
-DWORD WINAPI PluginThread(LPVOID)
+namespace
 {
-    OutputDebugStringA("[EternalFireFix] PluginThread iniciada\n");
+    Logger logger("Plugin Thread");
 
-    const int result = Logger::Init("Eternal Fire Fix");
-
-    char message[1024]{};
-    snprintf(
-        message,
-        sizeof(message),
-        "[EternalFireFix] Logger::Init retornou: %d\n",
-        result);
-    OutputDebugStringA(message);
-
-    if (result != 0)
+    bool InitializePlugin()
     {
-        return 1;
+        // Overlay DirectX (Direct2D/DirectWrite, DX11 and DX12 via D3D11On12).
+        // Coordinates and font size are in pixels.
+        TextOverlay::SetVisible(false);
+        TextOverlay::SetPosition(140.0f, 140.0f);
+        TextOverlay::SetFontSize(24.0f);
+        TextOverlay::SetColor(1.0f, 1.0f, 1.0f, 1.0f);
+
+        // Native overlay (game renderer SDF font).
+        // Coordinates normalized: x/y in 0..1 of the viewport.
+        // Normalized size: 0.02 = 2% of height (same value used by game UI).
+        NativeTextOverlay::SetVisible(false);
+        NativeTextOverlay::SetPosition(0.02f, 0.01f);
+        NativeTextOverlay::SetFontSize(0.02f);
+        NativeTextOverlay::SetColor(1.0f, 1.0f, 1.0f, 1.0f);
+
+        return true;
     }
 
-    Logger logger("Plugin Thread");
-    logger.Log("Plugin iniciado!");
-
-    bool f9WasDown = false;
-
-    while (InterlockedCompareExchange(&g_running, 1, 1))
+    void UpdatePlugin()
     {
-        const bool f9IsDown =
-            (GetAsyncKeyState(VK_F9) & 0x8000) != 0;
+        static bool f9WasDown = false;
+        static SIMDTransform transform{};
+        static char posString[200] = "Falha ao encontrar a Jesse";
 
+        const bool f9IsDown = Keyboard::IsKeyPressed(Key::F9);
         if (f9IsDown && !f9WasDown)
         {
-            OutputDebugStringA("[EternalFireFix] F9 detectado\n");
+            OutputDebugStringA("[EternalFireFix] F9 detected\n");
 
-            logger.Log("F9 pressionado! Tick: %lu", GetTickCount());
+            logger.Info("F9 pressed! Tick: %lu", GetTickCount());
 
             SpawnerDebug::Dump();
-
             Logger::Flush();
         }
-
         f9WasDown = f9IsDown;
-        Sleep(20);
-    }
 
-    Logger::Flush();
-    return 0;
+        if (PlayerAvatar::GetLocalTransform(transform))
+        {
+            snprintf(posString, sizeof(posString), "X: %f | Y: %f | Z: %f", transform.px, transform.py, transform.pz);
+            TextOverlay::SetText(posString);
+            NativeTextOverlay::SetText(posString);
+
+            TextOverlay::SetVisible(true);
+            NativeTextOverlay::SetVisible(true);
+            return;
+        }
+        else
+        {
+            TextOverlay::SetVisible(false);
+            NativeTextOverlay::SetVisible(false);
+        }
+
+        if (Keyboard::IsKeyPressed(Key::F8))
+        {
+            if (!PlayerAvatar::SetPosition(
+                    transform.px + 2,
+                    transform.py + 1,
+                    transform.pz))
+            {
+                logger.Warn("Failed to teleport Jesse");
+            }
+        }
+    }
 }
 
-BOOL APIENTRY DllMain(
-    HMODULE module,
-    DWORD reason,
-    LPVOID)
-{
-    if (reason == DLL_PROCESS_ATTACH)
-    {
-        DisableThreadLibraryCalls(module);
-
-        HANDLE thread = CreateThread(
-            nullptr,
-            0,
-            PluginThread,
-            nullptr,
-            0,
-            nullptr);
-
-        if (!thread)
-            return FALSE;
-
-        CloseHandle(thread);
-    }
-
-    if (reason == DLL_PROCESS_DETACH)
-    {
-        InterlockedExchange(&g_running, 0);
-    }
-
-    return TRUE;
-}
+PLUGIN_REGISTER("Eternal Fire Fix", InitializePlugin, UpdatePlugin, nullptr);

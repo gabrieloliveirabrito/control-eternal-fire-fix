@@ -34,7 +34,8 @@ sdk:
 	
 mingw: sdk
 	$(CXX) -shared $(CPPFLAGS) $(CXXFLAGS) \
-		$(PLUGIN_SOURCES) "$(SDK_LIB)" -o "$(TARGET)"
+		$(PLUGIN_SOURCES) "$(SDK_LIB)" -o "$(TARGET)" \
+		-ld3d11 -ld3d12 -ldxgi -ld2d1 -ldwrite -luser32 -lgdi32
 
 cmake:
 	cmake -B build-cmake -G Ninja \
